@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ────────────────────────────────────────────────────────────────
+   ORGANIC / NATURAL DESIGN SYSTEM
+   Earth-drawn palette — forest floors, clay pottery, unbleached paper
+   "There are no straight lines in nature."
+──────────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* ── Organic Color Tokens ─────────────────────────── */
+    --background:           #FDFCF8;  /* Rice Paper */
+    --foreground:           #2C2C24;  /* Deep Loam */
+    --primary:              #5D7052;  /* Moss Green */
+    --primary-dark:         #3E5038;  /* Dark Moss */
+    --primary-light:        #7A9170;  /* Sage */
+    --primary-foreground:   #F3F4F1;  /* Pale Mist */
+    --secondary:            #C18C5D;  /* Terracotta / Clay */
+    --secondary-foreground: #FFFFFF;
+    --accent:               #E6DCCD;  /* Sand / Beige */
+    --accent-foreground:    #4A4A40;  /* Bark */
+    --muted:                #F0EBE5;  /* Stone */
+    --muted-foreground:     #78786C;  /* Dried Grass */
+    --border:               #DED8CF;  /* Raw Timber */
+    --destructive:          #A85448;  /* Burnt Sienna */
+
+    /* ── Surfaces & Neutrals ──────────────────────────── */
+    /* Legacy compatibility vars — mapped to organic equivalents */
+    --brand:          #5D7052;
+    --brand-dark:     #3E5038;
+    --brand-light:    #7A9170;
+    --brand-pale:     #EAF0E6;
+    --brand-muted:    #C2CEBC;
+    --surface:        #FDFCF8;
+    --surface-2:      #F7F4EF;
+    --surface-3:      #F0EBE5;
+    --ink:            #2C2C24;
+    --body:           #4A4A40;
+    --muted-var:      #78786C;
+    --subtle:         #A8A89C;
+    --white:          #FFFFFF;
+    --black:          #000000;
+
+    /* ── Organic Shadows (tinted, never pure black) ───── */
+    --shadow-soft:  0 4px 20px -2px rgba(93, 112, 82, 0.15);
+    --shadow-float: 0 10px 40px -10px rgba(193, 140, 93, 0.20);
+    --shadow-lift:  0 20px 40px -10px rgba(93, 112, 82, 0.15);
+    --shadow-clay:  0 6px 24px -4px rgba(193, 140, 93, 0.25);
+  }
+
+  /* ── Grain Texture Overlay (Paper Quality) ─────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--body);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-family: var(--font-body);
+    color: var(--body);
+    line-height: 1.7;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────
+   ORGANIC COMPONENT LIBRARY
+──────────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Buttons: Pill-shaped, soft shadows ──────────────────── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-family: var(--font-display);
+    font-weight: 700;
+    border: none;
+    border-radius: 9999px;
+    padding: 0 32px;
+    height: 48px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px -2px rgba(93, 112, 82, 0.20);
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+    box-shadow: 0 6px 24px -4px rgba(93, 112, 82, 0.30);
+  }
+  .btn-primary:active { transform: scale(0.95); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--secondary);
+    border: 2px solid var(--secondary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 0 32px;
+    height: 48px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.02em;
+  }
+  .btn-outline:hover {
+    background: rgba(193, 140, 93, 0.08);
+    transform: scale(1.05);
+  }
+  .btn-outline:active { transform: scale(0.95); }
+
+  /* ── Form Controls: organic-classed inputs ─────────────── */
+  .form-input, .form-select {
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.50);
+    padding: 12px 20px;
+    height: 48px;
+    transition: all 0.3s ease;
+  }
+
+  .form-textarea {
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.50);
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+  }
+
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: rgba(93, 112, 82, 0.40);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(93, 112, 82, 0.12);
+    background: white;
+  }
+
+  /* ── Organic Cards ───────────────────────────────────────── */
+  .card-organic {
+    background: #FEFEFA;
+    border: 1px solid rgba(222, 216, 207, 0.50);
+    border-radius: 32px;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+  }
+  .card-organic:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -10px rgba(93, 112, 82, 0.15);
+  }
+
+  /* ── Section label / eyebrow ─────────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────
+   ANIMATIONS
+──────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(20px, -15px) scale(1.03); }
+    66%       { transform: translate(-10px, 10px) scale(0.97); }
+  }
+
+  @keyframes leafFloat {
+    0%   { transform: translateY(0px)   translateX(0px)  rotate(0deg);  }
+    25%  { transform: translateY(-18px) translateX(8px)  rotate(5deg);  }
+    50%  { transform: translateY(-10px) translateX(-6px) rotate(-3deg); }
+    75%  { transform: translateY(-22px) translateX(4px)  rotate(7deg);  }
+    100% { transform: translateY(0px)   translateX(0px)  rotate(0deg);  }
+  }
+
+  @keyframes bubbleRise {
+    0%   { transform: translateY(0)     translateX(0px)  scale(1);   opacity: 0;    }
+    10%  { opacity: 0.10; }
+    50%  { transform: translateY(-45vh) translateX(8px)  scale(1.1); opacity: 0.08; }
+    90%  { opacity: 0.03; }
+    100% { transform: translateY(-95vh) translateX(-5px) scale(0.8); opacity: 0;    }
+  }
+
+  @keyframes waveMove1 {
+    0%   { transform: translateX(0px);   }
+    100% { transform: translateX(-40px); }
+  }
+
+  @keyframes waveMove2 {
+    0%   { transform: translateX(0px);  }
+    100% { transform: translateX(30px); }
+  }
+
+  @keyframes gentlePulse {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1.0; }
+  }
+
+  .blob-animate { animation: blobFloat 12s ease-in-out infinite; }
+  .blob-animate-slow { animation: blobFloat 18s ease-in-out infinite reverse; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-leaf, .water-bubble, .wave-path,
+  .blob-animate, .blob-animate-slow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────
+   CONTRAST & READABILITY FIXES
+   Overrides text-muted and placeholder-muted to use the dark 
+   muted-foreground color (#78786C) instead of the light background.
+   ──────────────────────────────────────────────────────────────── */
+.text-muted {
+  color: var(--muted-foreground) !important;
+}
+
+[class*="text-muted/"],
+[class*="text-muted\\/"] {
+  --tw-text-opacity: 1;
+  color: rgba(120, 120, 108, var(--tw-text-opacity)) !important; /* Mapped to var(--muted-foreground) (#78786C) */
+}
+
+/* Fix placeholders */
+[class*="placeholder-muted"]::placeholder,
+[class*="placeholder\\:text-muted"]::placeholder {
+  color: var(--muted-foreground) !important;
+  opacity: 0.65 !important;
+}
+

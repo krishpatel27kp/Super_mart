@@ -1,0 +1,1 @@
+pnpm exec eslint --legacy . && pnpm exec tsc --noEmit
